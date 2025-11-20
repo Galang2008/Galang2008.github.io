@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galangshoes - Sepatu Berkualitas Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: #ffffff;
+            color: #1a1a1a;
+            overflow-x: hidden;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+        
+        .category-btn {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .category-btn:hover {
+            border-color: #667eea;
+            background-color: #f8f9ff;
+        }
+        
+        .category-btn.active {
+            background-color: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .newsletter-input {
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-input:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .footer-links a {
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: #667eea;
+        }
+        
+        .mobile-menu {
+            transition: all 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold text-indigo-600">GALANG</span>
+                    <span class="ml-1 text-gray-600 font-medium">SHOES</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#" class="text-gray-900 hover:text-indigo-600 px-3 py-2 text-sm font-medium transition-colors">Beranda</a>
+                        <a href="#" class="text-gray-900 hover:text-indigo-600 px-3 py-2 text-sm font-medium transition-colors">Koleksi</a>
+                        <a href="#" class="text-gray-900 hover:text-indigo-600 px-3 py-2 text-sm font-medium transition-colors">Tentang</a>
+                        <a href="#" class="text-gray-900 hover:text-indigo-600 px-3 py-2 text-sm font-medium transition-colors">Kontak</a>
+                    </div>
+                </div>
+                
+                <!-- Right Section -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-indigo-600 transition-colors">
+                        <i class="fas fa-search text-lg"></i>
+                    </button>
+                    <button class="text-gray-600 hover:text-indigo-600 transition-colors">
+                        <i class="fas fa-shopping-cart text-lg"></i>
+                    </button>
+                    <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors">
+                        Masuk
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-600 hover:text-indigo-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#" class="block px-3 py-2 text-base font-medium text-gray-900 hover:text-indigo-600">Beranda</a>
+                <a href="#" class="block px-3 py-2 text-base font-medium text-gray-900 hover:text-indigo-600">Koleksi</a>
+                <a href="#" class="block px-3 py-2 text-base font-medium text-gray-900 hover:text-indigo-600">Tentang</a>
+                <a href="#" class="block px-3 py-2 text-base font-medium text-gray-900 hover:text-indigo-600">Kontak</a>
+                <div class="pt-4 pb-3 border-t border-gray-200">
+                    <div class="flex items-center px-5 space-x-3">
+                        <button class="text-gray-600 hover:text-indigo-600">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <button class="text-gray-600 hover:text-indigo-600">
+                            <i class="fas fa-shopping-cart"></i>
+                        </button>
+                        <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">
+                            Masuk
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="animate-fade-in">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                        Style & Comfort 
+                        <span class="block text-indigo-200">Dalam Setiap Langkah</span>
+                    </h1>
+                    <p class="text-lg md:text-xl mb-8 text-indigo-100 leading-relaxed">
+                        Temukan koleksi sepatu premium dengan desain modern dan kenyamanan maksimal. 
+                        Setiap pasang dibuat dengan perhatian pada detail dan kualitas terbaik.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="bg-white text-indigo-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-50 transition-colors shadow-lg">
+                            Belanja Sekarang
+                        </button>
+                        <button class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-indigo-600 transition-colors">
+                            Lihat Koleksi
+                        </button>
+                    </div>
+                </div>
+                <div class="animate-fade-in">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-white/10 rounded-3xl blur-xl"></div>
+                        <img src="beranda sepatu.jpg" alt="Premium leather sneakers with modern design on wooden background" class="relative rounded-2xl shadow-2xl w-full" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'bg-gray-200 rounded-2xl w-full h-96 flex items-center justify-center\'><div class=\'text-center\'><i class=\'fas fa-shoe-prints text-6xl text-gray-400 mb-4\'></i><p class=\'text-gray-500\'>Gambar sepatu premium</p></div></div>'">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Produk Unggulan</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Jelajahi koleksi terbaik kami yang dirancang untuk memberikan pengalaman berjalan yang luar biasa
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <!-- Product 1 -->
+                <div class="product-card bg-white">
+                    <div class="relative overflow-hidden">
+                        <img src="spezial red.jpg" alt="Modern white leather sneakers with blue accents on marble background" class="w-full h-64 object-cover transition-transform duration-300 hover:scale-105" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'bg-gray-100 h-64 flex items-center justify-center\'><i class=\'fas fa-shoe-prints text-4xl text-gray-400\'></i></div>'">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">New</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Adidas spezial red</h3>
+                        <p class="text-gray-600 mb-4">Sepatu casual dengan bahan original</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-indigo-600">Rp 2.500.000</span>
+                            <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card bg-white">
+                    <div class="relative overflow-hidden">
+                        <img src="sepatu vans.png" alt="Black premium boots with rugged outdoor design on rocky terrain" class="w-full h-64 object-cover transition-transform duration-300 hover:scale-105" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'bg-gray-100 h-64 flex items-center justify-center\'><i class=\'fas fa-hiking text-4xl text-gray-400\'></i></div>'">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">vans</h3>
+                        <p class="text-gray-600 mb-4">Sepatu harian dengan grip maksimal</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-indigo-600">Rp 1.600.000</span>
+                            <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card bg-white">
+                    <div class="relative overflow-hidden">
+                        <img src="sepatu running.webp" alt="Elegant brown formal shoes with sophisticated design on dark background" class="w-full h-64 object-cover transition-transform duration-300 hover:scale-105" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'bg-gray-100 h-64 flex items-center justify-center\'><i class=\'fas fa-briefcase text-4xl text-gray-400\'></i></div>'">
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">Best Seller</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Hoka</h3>
+                        <p class="text-gray-600 mb-4">Sepatu running premium untuk profesional</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-indigo-600">Rp 4.200.000</span>
+                            <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <button class="border-2 border-indigo-600 text-indigo-600 px-8 py-3 rounded-lg font-semibold hover:bg-indigo-600 hover:text-white transition-colors">
+                    Lihat Semua Produk
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Kategori Produk</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Temukan sepatu perfect untuk setiap kesempatan dan gaya hidup Anda
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
+                <button class="category-btn active bg-indigo-600 text-white p-6 rounded-xl text-center">
+                    <i class="fas fa-walking text-3xl mb-3"></i>
+                    <h3 class="font-semibold">Casual</h3>
+                </button>
+                
+                <button class="category-btn bg-white p-6 rounded-xl text-center border-2 border-gray-200">
+                    <i class="fas fa-hiking text-3xl mb-3 text-gray-600"></i>
+                    <h3 class="font-semibold text-gray-700">Outdoor</h3>
+                </button>
+                
+                <button class="category-btn bg-white p-6 rounded-xl text-center border-2 border-gray-200">
+                    <i class="fas fa-briefcase text-3xl mb-3 text-gray-600"></i>
+                    <h3 class="font-semibold text-gray-700">Formal</h3>
+                </button>
+                
+                <button class="category-btn bg-white p-6 rounded-xl text-center border-2 border-gray-200">
+                    <i class="fas fa-running text-3xl mb-3 text-gray-600"></i>
+                    <h3 class="font-semibold text-gray-700">Sports</h3>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-20 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="toko-sepatu-931094003.webp" alt="Modern shoe manufacturing workshop with skilled craftsmen working on premium footwear" class="rounded-2xl shadow-2xl w-full" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'bg-gray-700 rounded-2xl w-full h-96 flex items-center justify-center\'><div class=\'text-center\'><i class=\'fas fa-industry text-6xl text-gray-400 mb-4\'></i><p class=\'text-gray-300\'>Proses produksi sepatu</p></div></div>'">
+                </div>
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">Tentang Galang shoes</h2>
+                    <p class="text-lg text-gray-300 mb-6 leading-relaxed">
+                        Sejak 2010, Butakan Shoes telah berkomitmen untuk menghadirkan sepatu berkualitas tinggi 
+                        dengan desain yang timeless dan kenyamanan yang exceptional. Setiap produk kami 
+                        dibuat dengan passion dan perhatian pada detail.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-indigo-400 mb-2">10+</div>
+                            <div class="text-gray-300">Tahun Pengalaman</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-indigo-400 mb-2">50K+</div>
+                            <div class="text-gray-300">Pelanggan Puas</div>
+                        </div>
+                    </div>
+                    <button class="bg-indigo-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition-colors">
+                        Pelajari Lebih Lanjut
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+     
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Apa Kata Pelanggan</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Testimoni dari pelanggan yang telah merasakan kualitas sepatu Galang Shoes
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-8 rounded-2xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-indigo-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold">Ahmad yuski</h4>
+                            <p class="text-gray-600 text-sm">Designer</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">
+                        "Kenyamanan luar biasa! Saya bisa pakai seharian tanpa merasa pegal. 
+                        Desainnya juga sangat stylish untuk berbagai occasion."
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-2xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-indigo-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold">cipto wijaya</h4>
+                            <p class="text-gray-600 text-sm">Marketing Manager</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">
+                        "Qualitynya benar-benar premium. Sudah 2 tahun pakai adidas spezial ice blue
+                        dan masih terlihat seperti baru. Worth every penny!"
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-2xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-indigo-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold">Budi Santoso</h4>
+                            <p class="text-gray-600 text-sm">Sports Enthusiast</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">
+                        "Sepatu hoka memang dibuat untuk lari. Grip-nya amazing 
+                        dan waterproof betulan. Perfect untuk running!"
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-20 bg-indigo-600 text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Dapatkan Update Terbaru</h2>
+            <p class="text-lg text-indigo-100 mb-8 max-w-2xl mx-auto">
+                Berlangganan newsletter kami untuk mendapatkan informasi tentang produk baru, 
+                promo spesial, dan tips perawatan sepatu.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto sm:max-w-lg">
+                <input type="email" placeholder="Email Anda" class="newsletter-input flex-1 px-4 py-3 rounded-lg text-gray-900">
+                <button class="bg-white text-indigo-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                    Berlangganan
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">GALANG</h3>
+                    <p class="text-gray-400 mb-6">
+                        Menghadirkan sepatu berkualitas dengan desain modern dan kenyamanan terbaik.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Produk</h4>
+                    <div class="footer-links space-y-2">
+                        <a href="#" class="block text-gray-400 hover:text-white">Sepatu Casual</a>
+                        <a href="#" class="block text-gray-400 hover:text-white">Sepatu Outdoor</a>
+                        <a href="#" class="block text-gray-400 hover:text-white">Sepatu Formal</a>
+                        <a href="#" class="block text-gray-400 hover:text-white">Sepatu Sports</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Bantuan</h4>
+                    <div class="footer-links space-y-2">
+                        <a href="#" class="block text-gray-400 hover:text-white">Ukuran Sepatu</a>
+                        <a href="#" class="block text-gray-400 hover:text-white">Perawatan Sepatu</a>
+                        <a href="#" class="block text-gray-400 hover:text-white">FAQ</a>
+                        <a href="#" class="block text-gray-400 hover:text-white">Pengembalian</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Kontak</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p><i class="fas fa-map-marker-alt mr-2"></i> Jl. sidomekar No. 123, semboro</p>
+                        <p><i class="fas fa-phone mr-2"></i> +62 858 0884 6302</p>
+                        <p><i class="fas fa-envelope mr-2"></i> info@galangshoes.com</p>
+                        <p><i class="fas fa-clock mr-2"></i> Senin - Sabtu: 9:00 - 16:00</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>© 2024 galang Shoes. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Category buttons functionality
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Newsletter form validation
+        const newsletterForm = document.querySelector('.newsletter-input');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const email = this.value.trim();
+                    if (email && email.includes('@')) {
+                        alert('Terima kasih telah berlangganan newsletter!');
+                        this.value = '';
+                    } else {
+                        alert('Mohon masukkan email yang valid');
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
